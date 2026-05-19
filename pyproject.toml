@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "libretta"
+version = "0.1.1"
+description = "Audio analysis pipeline: stem separation, MIDI transcription, spectral analysis, chord detection, ghost frequency diagnostics, and spectrogram visualization."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "lie" },
+]
+keywords = ["audio", "music", "analysis", "midi", "transcription", "spectrogram", "stems"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "librosa>=0.10",
+    "numpy",
+    "scipy",
+    "soundfile",
+    "matplotlib",
+    "torch",
+    "torchaudio",
+]
+
+[project.optional-dependencies]
+stems = ["demucs"]
+transcribe = ["basic-pitch==0.3.3", "onnxruntime"]
+all = ["demucs", "basic-pitch==0.3.3", "onnxruntime"]
+
+[project.scripts]
+libretta = "libretta.cli:main"
+
+[project.urls]
+Homepage = ""
+
+[tool.setuptools.packages.find]
+where = ["src"]
