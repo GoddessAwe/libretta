@@ -1,8 +1,8 @@
 # libretta
 
-Audio analysis pipeline that makes AI understand music. Stem separation, MIDI transcription, spectral analysis, chord detection, ghost frequency diagnostics, and spectrogram visualization, all from one command.
+An AI-oriented music analysis pipeline built on librosa, Demucs, and Basic Pitch.
 
-libretta takes an audio file, tears it apart, measures everything, and gives you structured data that a language model can reason over. Think of it as librosa's successor that actually tells you what's happening in a song instead of just handing you raw numbers.
+Stem separation, MIDI transcription, spectral analysis, chord detection, ghost frequency diagnostics, and spectrogram visualization, all from one command. Outputs structured JSON that language models can reason over.
 
 ## What it does
 
@@ -14,6 +14,8 @@ libretta takes an audio file, tears it apart, measures everything, and gives you
 6. **Spectrogram rendering** generates mel spectrograms, chromagrams, piano rolls, waveforms, and frequency spectrum plots
 
 Each step runs on both the full mix and each individual stem for maximum accuracy.
+
+> **Note:** Demucs and Basic Pitch download model weights on first run. Demucs pulls ~80MB from Meta's CDN, Basic Pitch pulls its ONNX model automatically. After that, they're cached locally.
 
 ## Install
 
@@ -38,6 +40,13 @@ For GPU acceleration (recommended), install PyTorch with CUDA:
 
 ```bash
 pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+```
+
+## Quick test
+
+```bash
+# verify the install works
+python -m libretta.cli --help
 ```
 
 ## Usage
